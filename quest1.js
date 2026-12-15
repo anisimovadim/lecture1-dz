@@ -1,22 +1,22 @@
-function summ(a){
+function sum(a) {
     let sumTotal = a ?? 0;
-    let resulText = a !== undefined ? `summ(${a})` : 'summ()';
+    let resultText = a !== undefined ? `summ(${a})` : 'summ()';
 
-    function step(b){
-        if(b!==undefined){
+    function step(b) {
+        if(b !== undefined){
             sumTotal += b;
-            resulText += `(${b})`;
+            resultText += `(${b})`;
         }
         return step;
     }
 
     step.valueOf = () => sumTotal;
-    step.toString = () => resulText;
+    step.toString = () => resultText;
 
     return step;
 }
 
 
-const test = summ(2)(3)(6);
+const test = sum(2)(3)(5);
 
 console.log(String(test), "=", +test);
