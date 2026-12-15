@@ -1,18 +1,22 @@
 const str = 'one.two.three.four.five';
-const arrayStrs = str.split('.');
-let objectStrs = {};
 
-function transformToObject() {
+function transformToObject(str) {
+    if (typeof str !== 'string' || str.trim() === '') {
+        return {};
+    }
+
+    const arrayStrs = str.split('.');
+    let objectStrs = {};
     let currentKey = objectStrs;
 
     for (let key of arrayStrs) {
         if ( currentKey[key] === undefined || currentKey[key] === null){
-            currentKey[key] = {}
+            currentKey[key] = {};
         }
         currentKey = currentKey[key];
     }
 
-    console.log(objectStrs);
+    return objectStrs;
 }
 
-transformToObject();
+console.log(transformToObject(str));
