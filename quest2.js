@@ -6,15 +6,10 @@ function transformToObject(str) {
     }
 
     const arrayStrs = str.split('.');
-    let objectStrs = {};
-    let currentKey = objectStrs;
 
-    for (let key of arrayStrs) {
-        if ( currentKey[key] === undefined || currentKey[key] === null){
-            currentKey[key] = {};
-        }
-        currentKey = currentKey[key];
-    }
+    let objectStrs = arrayStrs.reduceRight((acc, key) => {
+        return { [key]: acc };
+    }, {})
 
     return objectStrs;
 }
